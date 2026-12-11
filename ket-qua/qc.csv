@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p1,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P3,E6,chinh,Box ma trong bui cay dai phan cach xa 31.5m (loi le model)
+lo1,s01f29,p3,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P3,E6,chinh,Box ma trong bui cay ven duong 15.0m (loi le model)
+lo1,s01f59,p5,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P3,OK,,"Xe dap/xe may xa 35.6m le trai, vi tri hop ly sau sua XY"
+lo1,s01f59,p6,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P3,OK,,"Cum xe dap dung ven via he 24.8m, khop sau sua XY"
+lo1,s01f59,p11,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P3,OK,,"Xe van trang phia truoc bi che mot phan, dung huong va vi tri"
+lo1,s03f21,p3,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P4,E3,nhe,"Chieu dai hoi ngan 2.98m do xe bi cot che phan dau, loi le"
+lo1,s03f49,p25,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P4,E7,chinh,Tam hop bi keo sang cot bien bao ke ben nguoi di xe dap
+lo1,s03f49,p35,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P4,OK,,"Xe xa 38.6m bi che sau Mercedes den, dung lan"
+lo1,s03f49,p40,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P4,OK,,"Sedan do 19.6m, hop om sat sau sua XY"
+lo2,s01f05,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E3,nhe,"Cyclist bi che nua duoi sau bui cay, chieu cao 1.15m hoi thap"
+lo2,s01f44,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"Sedan den trong dong xe 30.1m, dung vi tri va huong"
+lo2,s01f44,p16,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"Nguoi di xe dap tren lan xe dap 19.8m, dung huong"
+lo2,s02f22,p6,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"Nguoi di bo dung tren via he 19.7m, hop khop khit"
+lo2,s02f22,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"Xe xa 39.0m phia sau Audi trang, dung huong"
+lo2,s03f33,p3,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe tai nho do sau hang cay 25.6m, dung lop Truck"
+lo2,s05f28,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E4,nhe,"Xe van/tai nhe cho hang 9.2m, hop om sat nhung ranh gioi Car/Truck"
+lo2,s05f28,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"SUV den lan doi dien 21.6m, dung vi tri va huong"
+lo2,s05f28,p13,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe 16.7m sau hang rao cay bi che khuat tren cam01, 51 diem LiDAR"
+lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"Xe xa 32.7m sau dai phan cach cay, khop cum diem LiDAR"
+lo3,s01f33,p2,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,"Xe hai banh qua giao lo 29.8m, huong hop ly sau sua L-YAW"
+lo3,s01f33,p30,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,E6,nhe,"Hop Car xa 46.5m bi che boi bui cay, score thap 0.37"
+lo3,s03f14,p4,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,E6,chinh,"Box ma Car dat tren cum xe may/cot giao lo, chi 6 diem LiDAR"
+lo3,s03f14,p12,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,E6,chinh,Box ma dat ngay tren xe ego d=1.3m (loi le PointPillars)
+lo3,s03f14,p17,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,"Nguoi di xe may lan phai 27.1m, dung huong sau sua L-YAW"
+lo3,s04f59,p3,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P5,E4,chinh,Nhan nham nhom xe dap va lan can 10.6m thanh Car (loi le model)
+lo3,s04f59,p16,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P5,OK,,"Sedan do 9.2m sat truoc xe, hop om chuan va dung huong"
+lo3,s05f12,p33,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P5,OK,,"SUV den 10.6m truoc mat, hop om sat (1517 diem) va dung huong"
+lo3,s05f24,p12,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P5,E4,nhe,Cum xe dap xep hang 25.5m bi nhan nham thanh Car (loi le model)
+lo4,s02f06,p17,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P5,OK,,"Sedan trang qua nga tu 37.6m, 4.55x1.83x1.50m khop sau sua L-SIZE"
+lo4,s03f52,p3,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P5,OK,,"Xe phia truoc Mercedes den 17.9m, kich thuoc hop ly sau sua L-SIZE"
+lo4,s03f52,p18,Pedestrian,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P5,E6,chinh,Box ma Pedestrian trong bui cay 30.9m (loi le model)
+lo4,s03f52,p36,Cyclist,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P5,E6,chinh,Box ma Cyclist trong bui cay 40.6m (loi le model)
+lo4,s04f07,p19,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P5,OK,,"Xe bac 31.5m ben kia dai phan cach, dung huong"
+lo4,s04f07,p26,Cyclist,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P4,E6,nhe,Box ma tren hang rao vang 24.7m (loi le model)
+lo4,s04f27,p13,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P4,OK,,"Hatchback trang 20.7m, 4.22x1.75x1.50m om khit sau sua L-SIZE"
+lo4,s05f09,p2,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P4,OK,,"Sedan den 19.2m, 4.44x1.79x1.50m om sat sau sua L-SIZE"
+lo4,s05f09,p17,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P4,OK,,"Xe do/den tai giao lo 26.3m, 4.15x1.79x1.50m chuan sau sua"
+lo5,s01f18,p5,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nhe,"Box ma Cyclist xa 37.1m trong bui cay, score thap 0.18"
+lo5,s01f18,p8,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Xe 27.2m ben kia dai phan cach bi che sau bui hoa, score 0.93"
+lo5,s01f18,p14,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Xe xa 40.5m sau dai phan cach, vi tri hop ly"
+lo5,s01f18,p16,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma dat tren xe ego d=1.3m (loi le PointPillars)
+lo5,s01f18,p21,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Box ma tren than cay dai phan cach 14.2m (da ghi TK-5)
+lo5,s01f40,p20,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Xe dap 32.5m phia sau xe trang ben hong, 101 diem LiDAR"
+lo5,s01f40,p35,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"Sedan trang 23.6m chay thang phia truoc, hop om chuan"
+lo5,s02f33,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,chinh,Box ma Car chi 3 diem LiDAR tren via he 35.3m (loi le model)
+lo5,s04f13,p12,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"Sedan trang 7.1m rat gan (2346 diem), hop om sat va dung huong"
+lo5,s04f13,p20,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"SUV xanh 12.5m (1005 diem), hop om khit va dung huong"
+lo5,s04f58,p10,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"Nguoi di xe dap lan ngoai 24.7m, dung huong va do cao"
+lo5,s05f19,p31,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nhe,Box ma Pedestrian trong bui cay 22.4m (loi co huu PointPillars)
+lo6,s01f43,p10,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,"Mercedes trang 8.1m (1569 diem), day sat mat duong sau sua dz=-0.45"
+lo6,s01f43,p22,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,"Xe dap tren lan ngoai 22.3m, do cao hop ly sau sua dz=-0.45"
+lo6,s01f43,p28,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,E6,nhe,"Box Cyclist xa 44.6m score thap 0.26, kho xac dinh tren cam09"
+lo6,s01f56,p18,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,E6,chinh,Box ma tren bui cay dai phan cach cao 31.6m (loi le model)
+lo6,s02f34,p14,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,E6,chinh,Box ma Car dat tren goc cay/via he 19.8m (loi le model)
+lo6,s03f57,p14,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,E6,nhe,Box Car xa 44.2m sau bui cay (loi le model)
+lo6,s03f57,p20,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P4,OK,,"Xe phia truoc Mercedes den 32.2m, do cao va vi tri dung sau sua"
+lo6,s03f57,p22,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P4,OK,,"Xe may ao trang 19.8m, day sat duong va dung huong sau sua dz=-0.45"
+lo6,s03f57,p33,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P4,E6,chinh,Box ma Car dat vao hang rao/xe dap ven duong 20.5m (loi le model)
+lo6,s05f41,p14,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P4,OK,,"Xe xa 40.0m phia truoc SUV den, cao do dung sau sua"
+lo6,s05f41,p21,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P4,E6,nhe,Box ma Car tren bui cay ben canh Tesla trang 17.4m (loi le model)

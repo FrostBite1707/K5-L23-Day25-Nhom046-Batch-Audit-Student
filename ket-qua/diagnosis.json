@@ -1,0 +1,83 @@
+{
+  "group": "Nhom046",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.4,
+        "dy": 0.35
+      },
+      "evidence": "batch_rule_xy canh bao L-XY: Car best_fix=[-0.30,+0.30] (shift 0.424m, +8.0% diem), Cyclist best_fix=[-0.40,+0.40] (shift 0.566m, +23.6% diem); soi camera 3 box (s01f59:p15, s04f15:p1, s03f49:p7) deu lech cung vector; sau sua dx=-0.40 dy=+0.35 (220 box): xy_shift=0.000m, rate_e6 8.2%->2.3%, Vong 3 3/3 OK, QC 0/9 loi E7 lap",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Khong quy tac nao vuot nguong (Car 4.39x1.83x1.56m, b-gz=+0.079m, xy_shift=0.0m, co Truck/Bus va score=null); soi camera 4/4 box (s03f33:p4, s01f05:p14, s02f22:p14, s01f44:p23) deu OK; QC 0/10 loi chinh/nang",
+      "verdict": "Release",
+      "root_cause": "nhãn",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.1416
+      },
+      "evidence": "batch_rule_yaw canh bao L-YAW tren Cyclist (n=38): opp_car8m=7/17 (41.2%), opp_lane_flow=10/12 (83.3%); soi camera 2 Car dung huong va 3/3 Cyclist that (s03f45:p2, s05f24:p9, s03f45:p34) deu nguoc 180 deg; sau sua dyaw=+3.1416 (38 box): opp_car8m=3/17 (17.6%), opp_lane_flow=2/12 (16.7%), Vong 3 2/2 OK, QC 0/9 loi E1",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 7,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.1765,
+        "scale_w": 1.1765,
+        "scale_h": 1.1765,
+        "keep_base": true
+      },
+      "evidence": "batch_rule_size canh bao L-SIZE tren Car (n=135): lwh trung vi 3.54x1.49x1.27m (0% trong Bang 4.3, ty le ~0.85x), day sat dat (b-gz=+0.091m), roof_p98 vuot noc +0.104m; soi camera 3 Car bi thu nho va 1 Cyclist binh thuong; sau sua scale=1.1765 --keep-base (135 box): Car 4.16x1.75x1.50m, in_table_4_3=64.4%, rate_e3 28.8%->1.2%, Vong 3 2/2 OK, QC 0/9 loi E3",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 7,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Khong quy tac nao vuot nguong (Car 4.12x1.74x1.50m, b-gz=+0.143m; Cyclist b-gz=+0.026m; xy_shift<=0.1m); soi camera 3/3 Car & Cyclist OK, 3/3 Pedestrian nghi ngo (s01f40:p29, s01f18:p21, s02f33:p18) la box ma E6 tren cay dai phan cach (khong phai L-Z); QC 3/12 E6 le (25.0% <= 30%)",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "batch_rule_base canh bao L-Z: Car base=-1.23m (b-gz=+0.518m), Cyclist base=-0.89m (b-gz=+0.555m), rate_e2=70.3%; soi camera 4 box (s05f41:p1, s05f41:p7, s01f43:p19, s01f43:p23) deu lo lung ngang truc banh xe ~+0.45m; sau sua dz=-0.45 (192 box): Car b-gz=+0.068m, Cyclist b-gz=+0.105m, rate_e2 70.3%->38.0%, Vong 3 2/2 OK, QC 0/11 loi E2",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 6,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f59,p15,Car,1,P1,N,,,,N,Vong 1: batch_rule_xy canh bao L-XY (Car shift 0.424m +8.0%; Cyclist 0.566m +23.6%)
+lo2,s03f33,p4,Car,1,P1,N,,,,N,Vong 1: khong co quy tac nao canh bao (L-NONE); nguon khac co Truck/Bus va score=null
+lo3,s03f45,p2,Cyclist,1,P2,N,,,,N,Vong 1: batch_rule_yaw canh bao L-YAW tren Cyclist (opp_car8m=7/17=41.2%; opp_lane=10/12=83.3%)
+lo4,s04f07,p6,Car,1,P3,N,,,,N,Vong 1: batch_rule_size canh bao L-SIZE tren Car (lwh=3.54/1.49/1.27m; in_table_4_3=0.0%)
+lo5,s01f40,p29,Pedestrian,1,P4,N,,,,N,Vong 1: khong co quy tac canh bao (L-NONE); luu y Pedestrian n=10 co b-gz=+0.494m can soi camera
+lo6,s05f41,p1,Car,1,P5,N,,,,N,Vong 1: batch_rule_base canh bao L-Z (Car b-gz=+0.518m; Cyclist b-gz=+0.555m; rate_e2=70.3%)
+lo1,s01f59,p15,Car,2,P2,Y,E7,chinh,batch,Y,Camera cam09 (d=6.2m): hop lech sang trai so voi xe trang; dung huong va do cao
+lo1,s04f15,p1,Car,2,P2,Y,E7,chinh,batch,Y,Camera cam07 (d=6.5m): hop lech truoc/ngang so voi xe bac cung vector voi s01f59:p15
+lo1,s03f49,p7,Cyclist,2,P2,Y,E7,chinh,batch,Y,Camera cam08 (d=7.9m): hop xe dap cung lech XY giong Car; xac nhan L-XY toan lo
+lo2,s03f33,p4,Car,2,P2,Y,OK,,single,N,Camera cam07 (d=4.6m): hop om sat SUV trang; mat truoc dung huong; day sat mat duong
+lo2,s01f05,p14,Car,2,P2,Y,OK,,single,N,Camera cam05 (d=5.3m): hop om sat sedan xanh; huong va kich thuoc chuan
+lo2,s02f22,p14,Cyclist,2,P2,Y,OK,,single,N,Camera cam08 (d=9.8m): hop om sat xe may dien; mui ten dung chieu nguoi lai
+lo2,s01f44,p23,Cyclist,2,P2,Y,OK,,single,N,Camera cam07 (d=9.9m): hop om sat xe dap xanh; dung huong va do cao; xac nhan lo2 L-NONE
+lo3,s03f14,p19,Car,2,P3,Y,OK,,single,N,Camera cam06 (d=5.2m): xe van trang dung huong; lop Car khong bi L-YAW
+lo3,s04f59,p12,Car,2,P3,Y,OK,,single,N,Camera cam07 (d=7.0m): SUV xam dung huong; khang dinh chi kiem tra Cyclist
+lo3,s03f45,p2,Cyclist,2,P3,Y,E1,nang,batch,Y,Camera cam08 (d=8.3m): xe tay ga trang huong trai nhung mui ten box chi phai (nguoc 180 deg)
+lo3,s05f24,p9,Cyclist,2,P3,Y,E1,nang,batch,Y,Camera cam08 (d=13.4m): xe may dien xanh huong trai nhung box chi phai (nguoc 180 deg)
+lo3,s03f45,p34,Cyclist,2,P3,Y,E1,nang,batch,Y,Camera cam08 (d=13.7m): xe dap trang huong trai nhung box chi phai; xac nhan L-YAW tren Cyclist
+lo4,s04f07,p6,Car,2,P4,Y,E3,chinh,batch,Y,Camera cam08 (d=5.0m): hop qua nho so voi MPV nau (thieu ca dai/rong/cao); day sat duong
+lo4,s04f27,p7,Car,2,P4,Y,E3,chinh,batch,Y,Camera cam05 (d=6.5m): hop qua ngan va thap so voi sedan den; khop ty le co ~0.85x
+lo4,s03f52,p31,Car,2,P4,Y,E3,chinh,batch,Y,Camera cam09 (d=6.7m): hop hep hon than xe Audi trang; xac nhan L-SIZE tren Car
+lo4,s04f27,p14,Cyclist,2,P4,Y,OK,,single,N,Camera cam09 (d=13.1m): Cyclist kich thuoc va huong binh thuong; L-SIZE chi o Car
+lo4,s03f52,p6,Cyclist,2,P4,Y,E6,chinh,single,N,Camera cam07 (d=12.6m): box ma tren cot den ven duong (loi le model; ghi ticket)
+lo5,s01f18,p26,Car,2,P5,Y,OK,,single,N,Camera cam06 (d=6.5m): hop om sat sedan trang; day sat duong; dung huong
+lo5,s04f13,p12,Car,2,P5,Y,OK,,single,N,Camera cam07 (d=7.1m): hop om sat xe trang; kich thuoc va vi tri chuan
+lo5,s04f58,p10,Cyclist,2,P5,Y,OK,,single,N,Camera cam06 (d=24.7m): Cyclist dung huong va do cao; khong co loi hang loat
+lo5,s01f40,p29,Pedestrian,2,P5,Y,E6,chinh,single,N,Camera cam07 (d=7.0m): box ma tren than cay dai phan cach cao (353 diem); khong phai L-Z
+lo5,s01f18,p21,Pedestrian,2,P5,Y,E6,chinh,single,N,Camera cam01 (d=14.2m): box ma tren goc cay trong bui; giai thich b-gz=+0.494m o Pedestrian
+lo5,s02f33,p18,Pedestrian,2,P5,Y,E6,chinh,single,N,Camera cam06 (d=16.3m): box ma tren tan cay sau xe trang; xac nhan lo5 L-NONE
+lo6,s05f41,p1,Car,2,P1,Y,E2,nang,batch,Y,Camera cam06 (d=4.5m): day hop bay lo lung ngang truc banh xe; noc vuot cao han mui xe (~+0.45m)
+lo6,s05f41,p7,Car,2,P1,Y,E2,nang,batch,Y,Camera cam07 (d=6.3m): hop bay cao khoi mat duong tren Tesla trang; dong nhat voi s05f41:p1
+lo6,s01f43,p19,Car,2,P1,Y,E2,nang,batch,Y,Camera cam05 (d=6.4m): hop sedan xanh lo lung ngang truc banh xe
+lo6,s01f43,p23,Cyclist,2,P1,Y,E2,nang,batch,Y,Camera cam07 (d=9.5m): hop xe dap cung bay cao ~0.45m; xac nhan L-Z toan lo
+lo1,s01f29,p2,Car,3,P3,Y,OK,,batch,Y,Xac minh sau sua (dx=-0.40 dy=+0.35): cam01 (d=12.1m) hop om sat sedan trang
+lo1,s03f21,p7,Car,3,P3,Y,OK,,batch,Y,Xac minh sau sua: cam06 (d=19.8m) hop om sat MPV xam; khong con lech ngang
+lo1,s04f15,p25,Car,3,P3,Y,OK,,batch,Y,Xac minh sau sua: cam09 (d=17.7m) hop can giua luoi tan nhiet BMW xanh
+lo3,s05f24,p30,Cyclist,3,P4,Y,OK,,batch,Y,Xac minh sau sua (dyaw=+3.1416): cam08 (d=13.8m) xe may nau huong phai khop mui ten box
+lo3,s04f59,p14,Cyclist,3,P4,Y,OK,,batch,Y,Xac minh sau sua: cam06 (d=14.4m) xe dap huong trai khop mui ten box; xac nhan het L-YAW
+lo4,s03f52,p42,Car,3,P5,Y,OK,,batch,Y,Xac minh sau sua (scale=1.1765 --keep-base): cam01 (d=14.9m) hop om sat xe trang tu banh den noc
+lo4,s02f06,p31,Car,3,P5,Y,OK,,batch,Y,Xac minh sau sua: cam09 (d=17.2m) hop om khit be rong va chieu cao sedan do
+lo6,s04f47,p3,Car,3,P2,Y,OK,,batch,Y,Xac minh sau sua (dz=-0.45): cam05 (d=9.6m) day hop ha dung mat duong duoi banh xe trang
+lo6,s01f43,p10,Car,3,P2,Y,OK,,batch,Y,Xac minh sau sua: cam01 (d=8.1m) day hop sat mat duong va mui Mercedes trang

@@ -108,23 +108,199 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+def _angle_diff_deg(a, b):
+    d = abs(a - b) % math.tau
+    return math.degrees(min(d, math.tau - d))
+
+
+def _box_flag_rates(lot, ctx):
+    """Per-code box-rule flag rates across the lot (E2, E3, E6)."""
+    if not lot:
+        return {}
+    counts = {"E2": 0, "E3": 0, "E6": 0}
+    for b in lot:
+        for code in rule_base(b, ctx) + rule_size(b, ctx) + rule_points(b, ctx):
+            if code in counts:
+                counts[code] += 1
+    n = len(lot)
+    return {f"rate_{k.lower()}": round(v / n, 3) for k, v in counts.items()}
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """Detect lot-wide Z shift (L-Z) using local ground clearance (base - ground_z) and REF_BASE.
+
+    Requires at least 12 boxes in a class (and 10 with valid ground rings) so sparse ghost classes
+    (e.g. Pedestrian on raised medians) do not trigger false alarms.
+    """
     evidence, flag = {}, False
+    flagged_classes = []
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 5:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+        med_base = round(statistics.median(base(b) for b in grp), 3)
+        gdiffs = [base(b) - gz for b in grp if (gz := ctx.ground_z(b)) is not None]
+        med_bgz = round(statistics.median(gdiffs), 3) if gdiffs else None
+        key = cls.lower()
+        evidence[f"median_base_{key}"] = med_base
+        evidence[f"n_{key}"] = len(grp)
+        if med_bgz is not None:
+            evidence[f"median_base_minus_ground_{key}"] = med_bgz
+            evidence[f"n_ground_{key}"] = len(gdiffs)
+        if len(grp) >= 12 and len(gdiffs) >= 10:
+            # Normal prelabel median(base - ground_z) sits near +0.05..+0.21 m; >0.35 m or <-0.25 m flags L-Z.
+            if abs(med_bgz - 0.08) > 0.28:
+                flag = True
+                flagged_classes.append(cls)
+                evidence[f"ref_{key}"] = ref
+    if flagged_classes:
+        evidence["flagged_classes"] = flagged_classes
+        evidence.update(_box_flag_rates(lot, ctx))
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Detect lot-wide size scaling (L-SIZE) against Table 4.3 bounds."""
+    evidence, flag = {}, False
+    flagged_classes = []
+    for cls, bounds in SIZES.items():
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < 12:
+            continue
+        meds = {k: round(statistics.median(b[k] for b in grp), 3) for k in "lwh"}
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", bounds)) for b in grp)
+        in_rate = round(inside / len(grp), 3)
+        out_dims = sum(not (low <= meds[k] <= high) for k, (low, high) in zip("lwh", bounds))
+        key = cls.lower()
+        evidence[f"median_lwh_{key}"] = [meds["l"], meds["w"], meds["h"]]
+        evidence[f"in_table_4_3_{key}"] = in_rate
+        evidence[f"n_{key}"] = len(grp)
+        if in_rate < 0.25 and out_dims >= 2:
+            flag = True
+            flagged_classes.append(cls)
+            evidence[f"table_4_3_{key}"] = [list(b) for b in bounds]
+    if flagged_classes:
+        evidence["flagged_classes"] = flagged_classes
+        evidence.update(_box_flag_rates(lot, ctx))
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Detect lot-wide planar translation (L-XY) via LiDAR point-cloud alignment and centroid offset."""
+    evidence, flag = {}, False
+    flagged_classes = []
+    grid = np.round(np.arange(-0.8, 0.81, 0.1), 2)
+    for cls in ("Car", "Cyclist", "Pedestrian"):
+        grp = [b for b in lot if b["label"] == cls and math.hypot(b["x"], b["y"]) <= 35.0]
+        if len(grp) < 12:
+            continue
+        rel_items = []
+        in_dx, in_dy = [], []
+        for b in grp:
+            pin = ctx.points_in(b)
+            if len(pin) >= 10:
+                in_dx.append(float(np.median(pin[:, 0])) - b["x"])
+                in_dy.append(float(np.median(pin[:, 1])) - b["y"])
+            gz = ctx.ground_z(b)
+            if gz is None:
+                continue
+            pts = ctx.points(b["frame"])
+            m = (
+                (np.abs(pts[:, 0] - b["x"]) <= b["l"] + 1.2)
+                & (np.abs(pts[:, 1] - b["y"]) <= b["l"] + 1.2)
+                & (pts[:, 2] >= gz + 0.30)
+                & (pts[:, 2] <= gz + b["h"] + 0.60)
+            )
+            sub = pts[m]
+            if len(sub) >= 10:
+                cs, sn = math.cos(b["yaw"]), math.sin(b["yaw"])
+                rel_items.append((b["l"] / 2, b["w"] / 2, cs, sn, sub[:, 0] - b["x"], sub[:, 1] - b["y"]))
+        if len(rel_items) < 10:
+            continue
+        best_score, best_ox, best_oy, base_score = -1, 0.0, 0.0, 0
+        for ox in grid:
+            for oy in grid:
+                tot = 0
+                for hl, hw, cs, sn, rdx, rdy in rel_items:
+                    ddx = rdx - ox
+                    ddy = rdy - oy
+                    u = np.abs(cs * ddx + sn * ddy)
+                    v = np.abs(-sn * ddx + cs * ddy)
+                    tot += min(int(np.count_nonzero((u <= hl) & (v <= hw))), 80)
+                if ox == 0.0 and oy == 0.0:
+                    base_score = tot
+                if tot > best_score or (tot == best_score and (ox * ox + oy * oy) < (best_ox * best_ox + best_oy * best_oy)):
+                    best_score, best_ox, best_oy = tot, float(ox), float(oy)
+        gain = (best_score - base_score) / max(base_score, 1)
+        shift_norm = math.hypot(best_ox, best_oy)
+        key = cls.lower()
+        evidence[f"best_fix_xy_{key}"] = [round(best_ox, 2), round(best_oy, 2)]
+        evidence[f"xy_shift_m_{key}"] = round(shift_norm, 3)
+        evidence[f"xy_point_gain_{key}"] = round(gain, 3)
+        evidence[f"n_xy_{key}"] = len(rel_items)
+        if in_dx:
+            evidence[f"median_points_in_dxy_{key}"] = [round(statistics.median(in_dx), 3), round(statistics.median(in_dy), 3)]
+        if shift_norm >= 0.25 and gain >= 0.06:
+            flag = True
+            flagged_classes.append(cls)
+    if flagged_classes:
+        evidence["flagged_classes"] = flagged_classes
+        evidence.update(_box_flag_rates(lot, ctx))
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """Detect lot-wide 180-deg yaw flip (L-YAW) on Cyclist via nearby Car yaw and traffic lane flow.
+
+    Sign alone is an indicator; confirm on >= 2 camera frames before applying a whole-lot fix.
+    """
+    evidence, flag = {}, False
+    cycs = [b for b in lot if b["label"] == "Cyclist"]
+    if len(cycs) < 12:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+
+    # 1. Opposite yaw (>135 deg) against nearest Car within 8 m
+    near_diffs = []
+    for b in cycs:
+        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+        if cars:
+            nc = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+            near_diffs.append(_angle_diff_deg(b["yaw"], nc["yaw"]))
+    opp_near = sum(d > 135.0 for d in near_diffs)
+    opp_near_rate = round(opp_near / len(near_diffs), 3) if near_diffs else 0.0
+
+    # 2. Lane-flow check in KITTI-like frame (+x forward, +y left):
+    # right lanes (-12 <= y <= 2) flow along 0 deg; left lanes (4 <= y <= 25) flow along 180 deg.
+    lane_checked = 0
+    lane_opp = 0
+    for b in cycs:
+        deg = math.degrees(b["yaw"] % math.tau)
+        if -12.0 <= b["y"] <= 2.0:
+            if _angle_diff_deg(b["yaw"], 0.0) < 45.0:
+                lane_checked += 1
+            elif _angle_diff_deg(b["yaw"], math.pi) < 45.0:
+                lane_checked += 1
+                lane_opp += 1
+        elif 4.0 <= b["y"] <= 25.0:
+            if _angle_diff_deg(b["yaw"], math.pi) < 45.0:
+                lane_checked += 1
+            elif _angle_diff_deg(b["yaw"], 0.0) < 45.0:
+                lane_checked += 1
+                lane_opp += 1
+    lane_opp_rate = round(lane_opp / lane_checked, 3) if lane_checked else 0.0
+
+    evidence.update({
+        "n_cyclist": len(cycs),
+        "cyclist_opp_car8m": f"{opp_near}/{len(near_diffs)}",
+        "cyclist_opp_car8m_rate": opp_near_rate,
+        "cyclist_opp_lane_flow": f"{lane_opp}/{lane_checked}",
+        "cyclist_opp_lane_flow_rate": lane_opp_rate,
+    })
+    if len(near_diffs) >= 10 and lane_checked >= 8 and opp_near_rate >= 0.38 and lane_opp_rate >= 0.65:
+        flag = True
+        evidence["flagged_classes"] = ["Cyclist"]
+        evidence.update(_box_flag_rates(lot, ctx))
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
